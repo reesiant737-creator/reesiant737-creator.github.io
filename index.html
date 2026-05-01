@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Reesi — Cybersecurity Portfolio</title>
+  <meta name="description" content="Security practitioner and AI builder specializing in SOC tooling, incident response, and DFIR. Targeting Cyber Investigator."/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"/>
+  <style>
+    :root {
+      --bg:        #0d1117;
+      --surface:   #161b22;
+      --surface-2: #1c2333;
+      --border:    #30363d;
+      --text:      #e6edf3;
+      --muted:     #7d8590;
+      --primary:   #0d6efd;
+      --success:   #198754;
+      --warning:   #ffc107;
+      --danger:    #dc3545;
+      --accent:    #58a6ff;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      margin: 0; line-height: 1.6;
+    }
+
+    /* ── Nav ── */
+    nav {
+      background: rgba(13,17,23,0.9);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 999;
+      padding: 0.75rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-brand {
+      font-weight: 800; font-size: 1.05rem; letter-spacing: -0.5px;
+      color: var(--text); text-decoration: none;
+    }
+    .nav-brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 1.75rem; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.875rem; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-gh {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.4rem 0.9rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex; align-items: center; gap: 0.4rem;
+      transition: border-color 0.15s;
+    }
+    .nav-gh:hover { border-color: var(--accent); color: var(--text); }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 40%, rgba(13,110,253,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 80% 60%, rgba(88,166,255,0.05) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: rgba(88,166,255,0.1);
+      border: 1px solid rgba(88,166,255,0.25);
+      border-radius: 99px;
+      padding: 0.25rem 0.8rem;
+      font-size: 0.75rem; color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.25rem, 4vw, 3.25rem);
+      font-weight: 800; letter-spacing: -1.5px;
+      line-height: 1.12; margin-bottom: 1rem;
+    }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero-bio {
+      color: var(--muted); font-size: 1.05rem; line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+    .hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .btn-primary-custom {
+      background: var(--primary); color: #fff;
+      border: none; border-radius: 7px;
+      padding: 0.65rem 1.4rem;
+      font-weight: 600; font-size: 0.9rem;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      transition: opacity 0.15s;
+    }
+    .btn-primary-custom:hover { opacity: 0.85; color: #fff; }
+    .btn-outline-custom {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border); border-radius: 7px;
+      padding: 0.65rem 1.4rem;
+      font-weight: 600; font-size: 0.9rem;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .btn-outline-custom:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hero-stats {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0.75rem; margin-top: 2rem;
+    }
+    .hero-stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.85rem 1rem;
+    }
+    .hero-stat-num { font-size: 1.5rem; font-weight: 800; color: var(--accent); line-height: 1; }
+    .hero-stat-label { font-size: 0.75rem; color: var(--muted); margin-top: 0.15rem; }
+
+    .hero-terminal {
+      background: #010409;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+    .terminal-bar {
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      padding: 0.6rem 1rem;
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .t-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .t-red { background: #ff5f57; }
+    .t-yellow { background: #febc2e; }
+    .t-green { background: #28c840; }
+    .terminal-title { font-size: 0.72rem; color: var(--muted); margin-left: 0.5rem; }
+    .terminal-body {
+      padding: 1.25rem 1.5rem;
+      font-family: 'SF Mono', 'Fira Code', Consolas, monospace;
+      font-size: 0.8rem; line-height: 1.8;
+    }
+    .t-prompt { color: #56d364; }
+    .t-cmd    { color: #79c0ff; }
+    .t-arg    { color: #a5d6ff; }
+    .t-out    { color: var(--muted); }
+    .t-success{ color: #56d364; }
+    .t-warn   { color: var(--warning); }
+    .t-cursor { display: inline-block; width: 8px; height: 14px; background: var(--accent); vertical-align: middle; animation: blink 1.2s step-end infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* ── Sections ── */
+    section { padding: 5rem 2rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    section.alt { background: var(--surface); }
+    .section-label {
+      font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1.5px;
+      color: var(--accent); margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 800; letter-spacing: -0.75px;
+      margin-bottom: 0.5rem;
+    }
+    .section-sub { color: var(--muted); font-size: 0.95rem; max-width: 520px; line-height: 1.65; }
+
+    /* ── Cards ── */
+    .card-custom {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.5rem;
+      height: 100%;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .card-custom:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .card-icon {
+      width: 40px; height: 40px;
+      background: rgba(88,166,255,0.1);
+      border: 1px solid rgba(88,166,255,0.2);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; color: var(--accent);
+      margin-bottom: 0.9rem;
+    }
+    .card-custom h5 { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.4rem; }
+    .card-custom p { font-size: 0.85rem; color: var(--muted); margin: 0; line-height: 1.6; }
+
+    /* ── Project cards ── */
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .project-card.featured { border-color: rgba(13,110,253,0.5); }
+    .project-screenshots {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      background: var(--border);
+      max-height: 240px; overflow: hidden;
+    }
+    .project-screenshots img {
+      width: 100%; height: 118px;
+      object-fit: cover; object-position: top;
+      display: block;
+      transition: opacity 0.2s;
+    }
+    .project-screenshots img:hover { opacity: 0.85; }
+    .project-screenshots .span2 { grid-column: span 2; height: 120px; }
+    .project-body { padding: 1.75rem; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+    .tag {
+      font-size: 0.7rem; font-weight: 600;
+      padding: 0.2rem 0.6rem; border-radius: 4px;
+      background: rgba(88,166,255,0.1);
+      border: 1px solid rgba(88,166,255,0.2);
+      color: var(--accent);
+    }
+    .tag.green {
+      background: rgba(25,135,84,0.15);
+      border-color: rgba(25,135,84,0.3);
+      color: #3fb950;
+    }
+    .tag.orange {
+      background: rgba(255,193,7,0.1);
+      border-color: rgba(255,193,7,0.3);
+      color: var(--warning);
+    }
+    .project-title { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 0.5rem; }
+    .project-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.65; margin-bottom: 1.25rem; }
+    .feature-list { list-style: none; padding: 0; margin: 0 0 1.5rem; display: flex; flex-direction: column; gap: 0.4rem; }
+    .feature-list li { font-size: 0.85rem; display: flex; align-items: flex-start; gap: 0.5rem; color: var(--muted); }
+    .feature-list li i { color: var(--success); margin-top: 0.15rem; flex-shrink: 0; }
+    .project-links { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .project-divider {
+      border-top: 1px solid var(--border);
+      margin: 1rem 1.75rem 0;
+      padding: 1rem 0 0;
+      display: flex; gap: 1.5rem; flex-wrap: wrap;
+    }
+    .project-stat { text-align: center; }
+    .project-stat-num { font-size: 1.2rem; font-weight: 800; color: var(--accent); }
+    .project-stat-label { font-size: 0.7rem; color: var(--muted); }
+
+    /* ── Skills ── */
+    .skill-chip {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.82rem; color: var(--muted);
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .skill-chip:hover { border-color: var(--accent); color: var(--text); }
+    .skill-chip i { font-size: 0.9rem; }
+
+    /* ── Cert cards ── */
+    .cert-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px; padding: 1rem 1.25rem;
+      display: flex; align-items: center; gap: 0.9rem;
+    }
+    .cert-icon {
+      width: 36px; height: 36px; border-radius: 6px;
+      background: rgba(88,166,255,0.1);
+      border: 1px solid rgba(88,166,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: var(--accent); flex-shrink: 0;
+    }
+    .cert-name { font-size: 0.85rem; font-weight: 600; }
+    .cert-issuer { font-size: 0.75rem; color: var(--muted); }
+
+    /* ── HTB ── */
+    .htb-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.85rem 1.1rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .htb-dot { width: 10px; height: 10px; border-radius: 50%; background: #9fef00; flex-shrink: 0; }
+    .htb-name { font-size: 0.88rem; font-weight: 600; }
+    .htb-badge { font-size: 0.7rem; color: var(--muted); }
+
+    /* ── CTA ── */
+    .cta-box {
+      background: linear-gradient(135deg, rgba(13,110,253,0.12) 0%, rgba(13,17,23,0) 60%);
+      border: 1px solid rgba(13,110,253,0.25);
+      border-radius: 14px; padding: 3.5rem 2rem;
+      text-align: center;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 2rem 2rem;
+      text-align: center;
+    }
+    footer p { font-size: 0.82rem; color: var(--muted); margin: 0; }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      nav { padding: 0.6rem 1rem; }
+      .nav-links { display: none; }
+      .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hero { padding: 5rem 1.25rem 3rem; }
+      section { padding: 3.5rem 1.25rem; }
+      .hero-terminal { display: none; }
+      .hero-stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Nav ── -->
+<nav>
+  <a class="nav-brand" href="#"><span>//</span> reesi</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certs">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://github.com/reesiant737-creator" class="nav-gh" target="_blank">
+    <i class="bi bi-github"></i> GitHub
+  </a>
+</nav>
+
+<!-- ── Hero ── -->
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-tag">
+        <i class="bi bi-shield-fill-check"></i>
+        Security Analyst &amp; AI Builder
+      </div>
+      <h1>
+        Building the tools<br/>
+        <em>SOC teams actually need.</em>
+      </h1>
+      <p class="hero-bio">
+        I'm Reesi — a cybersecurity practitioner on the SOC → DFIR → Cyber Investigator path. I don't just learn security tools; I build them. My projects bring enterprise-grade incident response, AI-powered threat analysis, and NIST compliance to teams that can't afford CrowdStrike or Cortex XSOAR.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary-custom">
+          <i class="bi bi-grid-3x3-gap-fill"></i> See My Work
+        </a>
+        <a href="https://github.com/reesiant737-creator" class="btn-outline-custom" target="_blank">
+          <i class="bi bi-github"></i> GitHub
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">2</div>
+          <div class="hero-stat-label">Production security tools built</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">21</div>
+          <div class="hero-stat-label">AI certifications — top 23%</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">3</div>
+          <div class="hero-stat-label">Hack The Box machines owned</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">$0</div>
+          <div class="hero-stat-label">Cost to run my open-source tools</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-terminal">
+      <div class="terminal-bar">
+        <div class="t-dot t-red"></div>
+        <div class="t-dot t-yellow"></div>
+        <div class="t-dot t-green"></div>
+        <span class="terminal-title">reesi@soc-workstation — zsh</span>
+      </div>
+      <div class="terminal-body">
+        <div><span class="t-prompt">❯</span> <span class="t-cmd">whoami</span></div>
+        <div class="t-out">reesi — security analyst &amp; builder</div>
+        <br/>
+        <div><span class="t-prompt">❯</span> <span class="t-cmd">ls</span> <span class="t-arg">~/projects/</span></div>
+        <div class="t-success">containiq/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;soc-dashboard/</div>
+        <br/>
+        <div><span class="t-prompt">❯</span> <span class="t-cmd">cat</span> <span class="t-arg">containiq/README.md</span> <span class="t-cmd">|</span> <span class="t-cmd">head</span> <span class="t-arg">-1</span></div>
+        <div class="t-out">AI-Powered Security Operations Platform</div>
+        <br/>
+        <div><span class="t-prompt">❯</span> <span class="t-cmd">python</span> <span class="t-arg">containiq/run.py</span></div>
+        <div class="t-success">✓ ContainIQ running on :5001</div>
+        <div class="t-success">✓ Threat intel scheduler started</div>
+        <div class="t-success">✓ 5 playbooks loaded</div>
+        <br/>
+        <div><span class="t-prompt">❯</span> <span class="t-cmd">curl</span> <span class="t-arg">-s /api/v1/health</span></div>
+        <div class="t-success">{"status": "ok", "cases": 5, "detections": 3}</div>
+        <br/>
+        <div><span class="t-prompt">❯</span> <span class="t-cursor"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── About ── -->
+<section id="about" class="alt">
+  <div class="section-inner">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5">
+        <div class="section-label">Background</div>
+        <h2 class="section-title">I build the tools I wish existed.</h2>
+        <p class="section-sub mb-3">
+          My path is SOC analyst → digital forensics → cyber investigator. Along the way I noticed that most open-source security tooling stops at detection — it doesn't help you <em>respond</em>. So I built it myself.
+        </p>
+        <p style="color:var(--muted); font-size:0.9rem; line-height:1.7;">
+          ContainIQ is a full production SOAR platform — case management, governed playbooks, AI-powered analysis, daily threat intel, NIST CSF 2.0 compliance, and an alert ingestion API that speaks Sentinel, Splunk, CrowdStrike, and Elastic. Built from scratch, MIT-licensed, and deployable in one Docker command.
+        </p>
+        <p style="color:var(--muted); font-size:0.9rem; line-height:1.7;">
+          My lab runs Kali Linux, Splunk, and Wireshark. I've completed machines on Hack The Box and hold 21 AI certifications from Coursera (top 23% of all learners). I integrate Claude AI into every tool I build — not as a gimmick, but because it makes analysts meaningfully faster.
+        </p>
+      </div>
+      <div class="col-lg-7">
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <div class="card-custom">
+              <div class="card-icon"><i class="bi bi-shield-lock"></i></div>
+              <h5>Incident Response</h5>
+              <p>Playbook-driven SOAR workflows with approval gates, blast-radius limits, and full rollback. Covers BEC, ransomware, lateral movement, OAuth abuse, and insider threat.</p>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="card-custom">
+              <div class="card-icon"><i class="bi bi-cpu"></i></div>
+              <h5>AI-Augmented Analysis</h5>
+              <p>Claude API integrated for MITRE ATT&CK mapping, hunt query generation (SPL/KQL/EQL), severity rationale, and conversational case analysis — with prompt caching for cost efficiency.</p>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="card-custom">
+              <div class="card-icon"><i class="bi bi-binoculars"></i></div>
+              <h5>Threat Intelligence</h5>
+              <p>Automated daily pipelines pulling CISA KEV, URLhaus, and AlienVault OTX. AI synthesizes feeds into plain-English briefings and actionable detection proposals.</p>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="card-custom">
+              <div class="card-icon"><i class="bi bi-diagram-3"></i></div>
+              <h5>Compliance & Audit</h5>
+              <p>NIST CSF 2.0 mapping across all six functions per case. Immutable audit log. Org-wide gap report with specific improvement recommendations. SOC 2 audit-ready.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Projects ── -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="text-center mb-5">
+      <div class="section-label">What I've built</div>
+      <h2 class="section-title">Production tools. Real security work.</h2>
+      <p class="section-sub mx-auto">Not tutorials. Not toy apps. Both projects are MIT-licensed, GitHub-hosted, Docker-deployable, and built to solve real problems for real security teams.</p>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- ContainIQ -->
+      <div class="col-12">
+        <div class="project-card featured">
+          <div class="row g-0">
+            <div class="col-lg-7 order-lg-2" style="background: #010409; display:flex; align-items:center; justify-content:center; min-height:280px; padding:2rem;">
+              <div style="width:100%; max-width:480px;">
+                <div style="background:#161b22; border:1px solid #30363d; border-radius:8px; overflow:hidden; box-shadow:0 8px 32px rgba(0,0,0,0.5);">
+                  <div style="background:#1c2333; border-bottom:1px solid #30363d; padding:0.5rem 0.85rem; display:flex; align-items:center; gap:0.5rem;">
+                    <i class="bi bi-shield-lock-fill text-primary" style="font-size:0.8rem;"></i>
+                    <span style="font-size:0.72rem; color:#7d8590;">ContainIQ — Case Dashboard</span>
+                  </div>
+                  <div style="padding:1rem; font-family: monospace; font-size:0.75rem; line-height:1.7;">
+                    <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:0.5rem; margin-bottom:1rem;">
+                      <div style="background:#0d1117; border:1px solid #30363d; border-radius:6px; padding:0.5rem; text-align:center;">
+                        <div style="font-size:1.1rem; font-weight:800; color:#dc3545;">2</div>
+                        <div style="font-size:0.65rem; color:#7d8590;">CRITICAL</div>
+                      </div>
+                      <div style="background:#0d1117; border:1px solid #30363d; border-radius:6px; padding:0.5rem; text-align:center;">
+                        <div style="font-size:1.1rem; font-weight:800; color:#ffc107;">1</div>
+                        <div style="font-size:0.65rem; color:#7d8590;">HIGH</div>
+                      </div>
+                      <div style="background:#0d1117; border:1px solid #30363d; border-radius:6px; padding:0.5rem; text-align:center;">
+                        <div style="font-size:1.1rem; font-weight:800; color:#0dcaf0;">1</div>
+                        <div style="font-size:0.65rem; color:#7d8590;">MEDIUM</div>
+                      </div>
+                      <div style="background:#0d1117; border:1px solid #30363d; border-radius:6px; padding:0.5rem; text-align:center;">
+                        <div style="font-size:1.1rem; font-weight:800; color:#198754;">1</div>
+                        <div style="font-size:0.65rem; color:#7d8590;">LOW</div>
+                      </div>
+                    </div>
+                    <div style="color:#7d8590; margin-bottom:0.3rem; font-size:0.7rem;">ACTIVE CASES</div>
+                    <div style="background:#0d1117; border:1px solid #30363d; border-radius:4px; padding:0.4rem 0.6rem; margin-bottom:0.3rem; display:flex; justify-content:space-between;">
+                      <span style="color:#e6edf3;">Suspected BEC — CFO inbox forwarding</span>
+                      <span style="color:#dc3545; font-size:0.7rem; font-weight:700;">CRITICAL</span>
+                    </div>
+                    <div style="background:#0d1117; border:1px solid #30363d; border-radius:4px; padding:0.4rem 0.6rem; margin-bottom:0.3rem; display:flex; justify-content:space-between;">
+                      <span style="color:#e6edf3;">Ransomware indicators — DESKTOP-ACCT-07</span>
+                      <span style="color:#ffc107; font-size:0.7rem; font-weight:700;">HIGH</span>
+                    </div>
+                    <div style="background:#0d1117; border:1px solid #30363d; border-radius:4px; padding:0.4rem 0.6rem; display:flex; justify-content:space-between;">
+                      <span style="color:#e6edf3;">Global Admin assigned — service account</span>
+                      <span style="color:#dc3545; font-size:0.7rem; font-weight:700;">CRITICAL</span>
+                    </div>
+                    <div style="margin-top:0.8rem; padding-top:0.6rem; border-top:1px solid #30363d; color:#56d364; font-size:0.7rem;">
+                      ✓ AI analysis ready &nbsp;·&nbsp; ✓ Playbook recommended &nbsp;·&nbsp; ✓ NIST mapped
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-5 order-lg-1">
+              <div class="project-body">
+                <div class="project-tags">
+                  <span class="tag">Flagship Project</span>
+                  <span class="tag green">Open Source</span>
+                  <span class="tag">Python / Flask</span>
+                  <span class="tag">Claude API</span>
+                  <span class="tag">NIST CSF 2.0</span>
+                </div>
+                <div class="project-title">ContainIQ</div>
+                <p class="project-desc">
+                  AI-powered Security Operations and Incident Response platform. Replaces $50K+/yr SOAR tools like Cortex XSOAR for small and mid-market security teams. Full case lifecycle, governed playbooks, daily threat intel, alert ingestion API, and a complete compliance reporting engine.
+                </p>
+                <ul class="feature-list">
+                  <li><i class="bi bi-check-circle-fill"></i>Case management with entity tracking, timeline, and evidence locker</li>
+                  <li><i class="bi bi-check-circle-fill"></i>5 production playbooks — BEC, ransomware, lateral movement, insider threat</li>
+                  <li><i class="bi bi-check-circle-fill"></i>AI Analyst: MITRE mapping, hunt queries (SPL/KQL/EQL), chatbot</li>
+                  <li><i class="bi bi-check-circle-fill"></i>Daily CISA KEV + URLhaus + OTX threat intel pipeline</li>
+                  <li><i class="bi bi-check-circle-fill"></i>Alert ingestion API — Sentinel, Splunk, CrowdStrike, Elastic</li>
+                  <li><i class="bi bi-check-circle-fill"></i>NIST CSF 2.0 compliance reports + immutable audit log</li>
+                  <li><i class="bi bi-check-circle-fill"></i>Docker one-command deploy · Railway one-click · MIT license</li>
+                </ul>
+                <div class="project-links">
+                  <a href="https://github.com/reesiant737-creator/containiq" class="btn-outline-custom" target="_blank" style="font-size:0.82rem; padding:0.5rem 1rem;">
+                    <i class="bi bi-github"></i> GitHub
+                  </a>
+                  <a href="https://github.com/reesiant737-creator/containiq#quick-start" class="btn-primary-custom" target="_blank" style="font-size:0.82rem; padding:0.5rem 1rem;">
+                    <i class="bi bi-play-fill"></i> Quick Start
+                  </a>
+                </div>
+                <div class="project-divider">
+                  <div class="project-stat"><div class="project-stat-num">5</div><div class="project-stat-label">Playbooks</div></div>
+                  <div class="project-stat"><div class="project-stat-num">6</div><div class="project-stat-label">NIST Functions</div></div>
+                  <div class="project-stat"><div class="project-stat-num">3</div><div class="project-stat-label">Intel Feeds</div></div>
+                  <div class="project-stat"><div class="project-stat-num">5+</div><div class="project-stat-label">SIEM Integrations</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOC Dashboard -->
+      <div class="col-12">
+        <div class="project-card">
+          <div class="row g-0">
+            <div class="col-lg-6">
+              <div class="project-screenshots" style="max-height:280px; grid-template-rows: 1fr 1fr;">
+                <img src="assets/screenshots/soc-hosts.jpeg" alt="SOC Dashboard — Host Inventory"/>
+                <img src="assets/screenshots/soc-mitre.jpeg" alt="SOC Dashboard — MITRE ATT&CK"/>
+                <img src="assets/screenshots/soc-alerts.jpeg" alt="SOC Dashboard — Correlated Alerts"/>
+                <img src="assets/screenshots/soc-pcap.jpeg" alt="SOC Dashboard — PCAP Analysis"/>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="project-body">
+                <div class="project-tags">
+                  <span class="tag">Python / Flask</span>
+                  <span class="tag green">Open Source</span>
+                  <span class="tag">Claude API</span>
+                  <span class="tag orange">MITRE ATT&CK</span>
+                  <span class="tag">NVD / CVE</span>
+                </div>
+                <div class="project-title">AI-Powered SOC Dashboard</div>
+                <p class="project-desc">
+                  Full-stack browser-based SOC environment. Ingests Nmap scans and Wireshark/PCAP captures, maps findings to MITRE ATT&CK, scores CVEs via the NVD API, correlates alerts with 8 detection rules, and generates PDF incident reports — all powered by Claude AI.
+                </p>
+                <ul class="feature-list">
+                  <li><i class="bi bi-check-circle-fill"></i>Nmap XML/text parser — hosts, ports, services, OS fingerprints</li>
+                  <li><i class="bi bi-check-circle-fill"></i>MITRE ATT&CK auto-mapping from open ports and services</li>
+                  <li><i class="bi bi-check-circle-fill"></i>NVD API CVE/CVSS scoring for detected products</li>
+                  <li><i class="bi bi-check-circle-fill"></i>8 alert correlation rules — C2 ports, cleartext protocols, exposed DBs</li>
+                  <li><i class="bi bi-check-circle-fill"></i>PCAP/Wireshark analysis — port scans, C2 beacons, suspicious URIs</li>
+                  <li><i class="bi bi-check-circle-fill"></i>Claude AI generates Sigma/KQL/SPL hunt queries on demand</li>
+                  <li><i class="bi bi-check-circle-fill"></i>PDF incident report + SIEM JSON export (Splunk/Elastic/Sentinel)</li>
+                </ul>
+                <div class="project-links">
+                  <a href="https://github.com/reesiant737-creator/soc-dashboard" class="btn-outline-custom" target="_blank" style="font-size:0.82rem; padding:0.5rem 1rem;">
+                    <i class="bi bi-github"></i> GitHub
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Skills ── -->
+<section id="skills" class="alt">
+  <div class="section-inner">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="section-label">Technical stack</div>
+        <h2 class="section-title">Tools &amp; Technologies</h2>
+        <p class="section-sub">Hands-on lab experience across the full blue-team stack — from packet capture to AI-powered analysis.</p>
+      </div>
+      <div class="col-lg-8">
+        <div class="mb-4">
+          <p style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--muted); margin-bottom:0.75rem;">Security</p>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="skill-chip"><i class="bi bi-shield-shaded"></i> MITRE ATT&CK</span>
+            <span class="skill-chip"><i class="bi bi-wifi"></i> Wireshark / PCAP</span>
+            <span class="skill-chip"><i class="bi bi-search"></i> Nmap</span>
+            <span class="skill-chip"><i class="bi bi-bug"></i> Splunk</span>
+            <span class="skill-chip"><i class="bi bi-terminal"></i> Kali Linux</span>
+            <span class="skill-chip"><i class="bi bi-graph-up-arrow"></i> Sigma Rules</span>
+            <span class="skill-chip"><i class="bi bi-journal-code"></i> KQL / SPL / EQL</span>
+            <span class="skill-chip"><i class="bi bi-diagram-3"></i> NIST CSF 2.0</span>
+            <span class="skill-chip"><i class="bi bi-patch-exclamation"></i> CISA KEV</span>
+            <span class="skill-chip"><i class="bi bi-incognito"></i> DFIR</span>
+          </div>
+        </div>
+        <div class="mb-4">
+          <p style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--muted); margin-bottom:0.75rem;">Development</p>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="skill-chip"><i class="bi bi-filetype-py"></i> Python</span>
+            <span class="skill-chip"><i class="bi bi-server"></i> Flask</span>
+            <span class="skill-chip"><i class="bi bi-database"></i> SQLAlchemy / SQLite / PostgreSQL</span>
+            <span class="skill-chip"><i class="bi bi-braces"></i> REST API Design</span>
+            <span class="skill-chip"><i class="bi bi-bootstrap"></i> Bootstrap 5</span>
+            <span class="skill-chip"><i class="bi bi-git"></i> Git / GitHub</span>
+            <span class="skill-chip"><i class="bi bi-box"></i> Docker</span>
+          </div>
+        </div>
+        <div>
+          <p style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--muted); margin-bottom:0.75rem;">AI & APIs</p>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="skill-chip"><i class="bi bi-stars"></i> Claude API (Anthropic)</span>
+            <span class="skill-chip"><i class="bi bi-arrow-repeat"></i> Prompt Caching</span>
+            <span class="skill-chip"><i class="bi bi-shield-exclamation"></i> VirusTotal API</span>
+            <span class="skill-chip"><i class="bi bi-exclamation-triangle"></i> AbuseIPDB API</span>
+            <span class="skill-chip"><i class="bi bi-broadcast"></i> AlienVault OTX</span>
+            <span class="skill-chip"><i class="bi bi-patch-check"></i> NVD / NIST API</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Certs & HTB ── -->
+<section id="certs">
+  <div class="section-inner">
+    <div class="row g-5">
+
+      <div class="col-lg-6">
+        <div class="section-label">Certifications</div>
+        <h2 class="section-title" style="font-size:1.6rem;">21 AI certifications</h2>
+        <p class="section-sub mb-4">Top 23% of all Coursera learners. Focused on AI, machine learning, and applied AI in security contexts.</p>
+        <div class="d-flex flex-column gap-2">
+          <div class="cert-card">
+            <div class="cert-icon"><i class="bi bi-award-fill"></i></div>
+            <div>
+              <div class="cert-name">AI for Everyone</div>
+              <div class="cert-issuer">Coursera / DeepLearning.AI</div>
+            </div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-icon"><i class="bi bi-award-fill"></i></div>
+            <div>
+              <div class="cert-name">Generative AI with Large Language Models</div>
+              <div class="cert-issuer">Coursera / DeepLearning.AI</div>
+            </div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-icon"><i class="bi bi-award-fill"></i></div>
+            <div>
+              <div class="cert-name">AI Cybersecurity Specialization</div>
+              <div class="cert-issuer">Coursera — 21 total certifications</div>
+            </div>
+          </div>
+          <div class="cert-card" style="border-style:dashed; border-color:rgba(88,166,255,0.2);">
+            <div class="cert-icon" style="background:rgba(88,166,255,0.05);"><i class="bi bi-plus-circle" style="color:var(--muted);"></i></div>
+            <div>
+              <div class="cert-name" style="color:var(--muted);">+18 more AI certifications</div>
+              <div class="cert-issuer">Top 23% of all Coursera learners</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="section-label">Hands-on Lab</div>
+        <h2 class="section-title" style="font-size:1.6rem;">Hack The Box</h2>
+        <p class="section-sub mb-4">Practical offensive security experience — finding my way through real CTF machines to understand how attackers think.</p>
+        <div class="d-flex flex-column gap-2 mb-4">
+          <div class="htb-card">
+            <div class="htb-dot"></div>
+            <div>
+              <div class="htb-name">Dancing</div>
+              <div class="htb-badge">SMB · Windows · Owned</div>
+            </div>
+          </div>
+          <div class="htb-card">
+            <div class="htb-dot"></div>
+            <div>
+              <div class="htb-name">Fawn</div>
+              <div class="htb-badge">FTP · Linux · Owned</div>
+            </div>
+          </div>
+          <div class="htb-card">
+            <div class="htb-dot"></div>
+            <div>
+              <div class="htb-name">Silentium</div>
+              <div class="htb-badge">Owned</div>
+            </div>
+          </div>
+        </div>
+        <div class="section-label mt-4">Home Lab</div>
+        <div class="d-flex flex-wrap gap-2 mt-2">
+          <span class="skill-chip"><i class="bi bi-terminal-fill"></i> Kali Linux</span>
+          <span class="skill-chip"><i class="bi bi-bug-fill"></i> Splunk</span>
+          <span class="skill-chip"><i class="bi bi-wifi"></i> Wireshark</span>
+          <span class="skill-chip"><i class="bi bi-box-fill"></i> VirtualBox</span>
+          <span class="skill-chip"><i class="bi bi-hdd-network"></i> pfSense</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section id="contact" class="alt">
+  <div class="section-inner">
+    <div class="cta-box">
+      <div class="section-label">Let's connect</div>
+      <h2 class="section-title">Open to SOC, DFIR, and investigator roles.</h2>
+      <p class="section-sub mx-auto mb-4">
+        I'm actively building toward a Cyber Investigator career via the SOC → DFIR path. If you're hiring, collaborating, or just want to talk security tooling — reach out.
+      </p>
+      <div class="d-flex gap-3 justify-content-center flex-wrap">
+        <a href="https://github.com/reesiant737-creator" class="btn-primary-custom" style="font-size:0.95rem; padding:0.7rem 1.6rem;" target="_blank">
+          <i class="bi bi-github"></i> GitHub Profile
+        </a>
+        <a href="https://github.com/reesiant737-creator/containiq" class="btn-outline-custom" style="font-size:0.95rem; padding:0.7rem 1.6rem;" target="_blank">
+          <i class="bi bi-shield-lock-fill"></i> ContainIQ Repo
+        </a>
+        <a href="https://github.com/reesiant737-creator/soc-dashboard" class="btn-outline-custom" style="font-size:0.95rem; padding:0.7rem 1.6rem;" target="_blank">
+          <i class="bi bi-display-fill"></i> SOC Dashboard Repo
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer>
+  <div style="max-width:1100px; margin:0 auto;">
+    <p>
+      <a href="#home"><strong style="color:var(--text);">// reesi</strong></a>
+      &nbsp;·&nbsp; Security Analyst &amp; AI Builder
+      &nbsp;·&nbsp; <a href="https://github.com/reesiant737-creator" target="_blank">GitHub</a>
+      &nbsp;·&nbsp; Built with Python, Flask, and Claude AI
+    </p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Active nav highlight on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(l => l.style.color = '');
+        const active = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+        if (active) active.style.color = 'var(--accent)';
+      }
+    });
+  }, { threshold: 0.4 });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
